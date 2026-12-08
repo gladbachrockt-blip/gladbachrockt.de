@@ -132,7 +132,7 @@ h3 { font-size: 1.7rem; }
 
 /* Lichtkegel: startet an der Lampe (data-bx / data-by) und zeigt auf den Lichtpunkt.
    Position, Länge und Winkel setzt js/main.js. */
-.stage .beam-wrap { position: absolute; inset: 0; filter: blur(26px); mix-blend-mode: screen; opacity: calc(.38 * var(--k0)); }
+.stage .beam-wrap { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(.38 * var(--k0)); }
 .duo .stage .beam-wrap:not(.duo-beam), .duo .stage .lamp:not(.duo-a):not(.duo-b) { opacity: 0; }  /* Historie: nur Grundlicht, kein Kegel */
 .stage .beam-wrap.duo-a { opacity: calc(.34 * var(--ka)); }
 .stage .beam-wrap.duo-b { opacity: calc(.34 * var(--kb)); }
@@ -141,11 +141,14 @@ h3 { font-size: 1.7rem; }
 .stage .beam {
   position: absolute; left: 50%; top: -8%; width: 60vh; height: 80vh; margin-left: -30vh;
   transform-origin: 50% 0;
-  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
-  background: linear-gradient(to bottom,
-    color-mix(in srgb, var(--spot) 60%, transparent),
-    color-mix(in srgb, var(--spot) 22%, transparent) 75%,
-    transparent 100%);
+  /* weicher Kegel ohne Weichzeichner (spart Rechenleistung): Winkel-Verlauf von der Lampe aus
+     für die weichen Ränder, Maske für das Ausblenden nach unten */
+  background: conic-gradient(from 157deg at 50% 0,
+    transparent 0deg, color-mix(in srgb, var(--spot) 55%, transparent) 15deg,
+    color-mix(in srgb, var(--spot) 60%, transparent) 23deg,
+    color-mix(in srgb, var(--spot) 55%, transparent) 31deg, transparent 46deg);
+  -webkit-mask: linear-gradient(to bottom, #000, rgba(0, 0, 0, .37) 75%, transparent);
+          mask: linear-gradient(to bottom, #000, rgba(0, 0, 0, .37) 75%, transparent);
   transition: left 1.8s ease, top 1.8s ease, width 1.8s ease, height 1.8s ease, margin 1.8s ease, transform 1.8s ease;
 }
 /* Leuchtende Lampe am Ursprung des Kegels */
@@ -413,6 +416,16 @@ h3 { font-size: 1.7rem; }
 }
 .neon-cable path { fill: none; stroke: #121212; stroke-width: 3.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 @media (prefers-reduced-motion: reduce) { .neon-tubes .sputter, .neon-tubes .wonky { animation: none; } }
+
+/* ---------- Leistung ---------- */
+/* Animationen auf Slides, die gerade nicht zu sehen sind, anhalten (Klasse .aus setzt js/main.js) */
+.aus .neon-tubes span, .aus .coming-soon { animation-play-state: paused; }
+/* Handys & Tablets: leichtere Effekte */
+@media (max-width: 768px), (hover: none) {
+  .stage .haze, .logo-art .logo-mist { display: none; }
+  .neon-tubes span, .neon-tubes span.aged { filter: drop-shadow(0 0 .12em var(--neon)); }
+  .neon-tubes .sputter, .neon.off .neon-tubes span { filter: none; }
+}
 
 /* ---------- 3. Coming soon 2027 ---------- */
 .big-year {

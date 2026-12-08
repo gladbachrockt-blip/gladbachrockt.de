@@ -235,10 +235,13 @@ if (duoPanel) {
     const photos = box.dataset.photos.split(/\s+/).map((name) => {
       const el = document.createElement("span");
       el.className = "poster-photo";
-      el.style.backgroundImage = `url("images/galerie/${box.dataset.year}/klein/${name}.jpg")`;
+      el.dataset.src = `images/galerie/${box.dataset.year}/klein/${name}.jpg`;
       box.append(el);
       return el;
     });
+    // Fotos erst laden, wenn sie gebraucht werden (spart beim Seitenaufruf ~2 MB)
+    const load = (el) => { if (el.dataset.src) { el.style.backgroundImage = `url("${el.dataset.src}")`; delete el.dataset.src; } };
+    s.loadFirst = () => load(photos[0]);
     const credit = document.createElement("span");
     credit.className = "photo-credit";
     credit.textContent = "© Fynn Lessenich";
@@ -247,6 +250,7 @@ if (duoPanel) {
     photos[0].classList.add("show");
     const show = (n) => { photos[i].classList.remove("show"); i = n % photos.length; photos[i].classList.add("show"); };
     s.startPhotos = () => {
+      photos.forEach(load);
       s.poster.classList.add("active");
       if (!timer && photos.length > 1) timer = setInterval(() => show(i + 1), 1800);
     };
@@ -256,6 +260,16 @@ if (duoPanel) {
       setTimeout(() => { if (!timer) show(0); }, 700);   // zurück zum ersten Foto, nachdem es grau geworden ist
     };
   });
+
+  // erstes Plakatfoto laden, sobald die Historie in die Nähe kommt
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      spots.forEach((s) => s.loadFirst && s.loadFirst());
+      near.disconnect();
+    }, { rootMargin: "100% 0px" });
+    near.observe(duoPanel);
+  } else spots.forEach((s) => s.loadFirst && s.loadFirst());
 
   let leaveTimer;
   spots.forEach((s) => {
@@ -275,6 +289,14 @@ if (duoPanel) {
     s.poster.addEventListener("focus", on);
     s.poster.addEventListener("blur", off);
   });
+}
+
+/* ---------- Animationen nicht sichtbarer Slides anhalten ---------- */
+if ("IntersectionObserver" in window) {
+  const sichtbar = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle("aus", !e.isIntersecting));
+  });
+  document.querySelectorAll("section.panel").forEach((p) => sichtbar.observe(p));
 }
 
 /* ---------- Einblenden ---------- */
