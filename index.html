@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gladbach Rockt e.V. – Musikfestival & Musikverein in Mönchengladbach</title>
+  <meta name="description" content="Gladbach Rockt ist das Musikfestival und der Musikverein aus Mönchengladbach: Live-Musik, Rock und eine Bühne für junge Bands und Kreative. Gladbach Rockt 2027 – coming soon.">
+  <link rel="canonical" href="https://gladbachrockt.de/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gladbach Rockt">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Gladbach Rockt e.V. – Musikfestival & Musikverein in Mönchengladbach">
+  <meta property="og:description" content="Gladbach Rockt ist das Musikfestival und der Musikverein aus Mönchengladbach: Live-Musik, Rock und eine Bühne für junge Bands und Kreative. Gladbach Rockt 2027 – coming soon.">
+  <meta property="og:url" content="https://gladbachrockt.de/">
+  <meta property="og:image" content="https://gladbachrockt.de/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gladbach Rockt – Logo auf einer Backsteinwand im Scheinwerferlicht">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Strukturierte Daten für Google (Verein + Website).
+       TODO 2027: sobald Datum und Ort feststehen, ein "MusicEvent" ergänzen (Vorlage in README.md). -->
+  <script type="application/ld+json">
+[
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "@id": "https://gladbachrockt.de/#verein",
+      "name": "Gladbach Rockt e.V.",
+      "alternateName": "Gladbach Rockt",
+      "url": "https://gladbachrockt.de/",
+      "logo": "https://gladbachrockt.de/images/share.jpg",
+      "image": "https://gladbachrockt.de/images/share.jpg",
+      "description": "Musikverein aus Mönchengladbach, der junge Menschen durch Musik verbindet, Kunst und Kultur fördert und das Musikfestival Gladbach Rockt veranstaltet.",
+      "email": "gladbachrockt@gmail.com",
+      "foundingDate": "2026",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bökelstr. 136",
+        "postalCode": "41063",
+        "addressLocality": "Mönchengladbach",
+        "addressRegion": "Nordrhein-Westfalen",
+        "addressCountry": "DE"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Mönchengladbach"
+      },
+      "knowsAbout": [
+        "Musikfestival",
+        "Rockmusik",
+        "Live-Musik",
+        "Kunst und Kultur",
+        "Nachwuchsbands"
+      ],
+      "sameAs": [
+    "https://www.instagram.com/gladbachrockt/"
+  ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://gladbachrockt.de/#website",
+      "name": "Gladbach Rockt",
+      "url": "https://gladbachrockt.de/",
+      "inLanguage": "de-DE",
+      "publisher": {
+        "@id": "https://gladbachrockt.de/#verein"
+      }
+    }
+  ]
+  </script>
+  <meta name="theme-color" content="#070606">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261209001359">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#mission">Zum Inhalt springen</a>
+
+  <!-- Hintergrund: Backsteinwand im Scheinwerferlicht -->
+  <!-- Instagram & E-Mail oben rechts -->
+  <nav class="social" aria-label="Instagram und E-Mail">
+    <a href="https://www.instagram.com/gladbachrockt/" target="_blank" rel="noopener" aria-label="Gladbach Rockt auf Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" class="fill"/></svg>
+    </a>
+    <a href="mailto:gladbachrockt@gmail.com" aria-label="E-Mail an Gladbach Rockt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.6 12 13l8.2-6.4"/></svg>
+    </a>
+  </nav>
+
+  <div class="stage" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="light"></div>
+    <div class="haze"></div>
+    <div class="beam-wrap"><div class="beam"></div></div>
+    <div class="lamp"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Dezente Punkt-Navigation am rechten Rand -->
+  <nav aria-label="Abschnitte">
+    <ul class="dots">
+      <li><a href="#start"><span>Start</span></a></li>
+      <li><a href="#mission"><span>Mission</span></a></li>
+      <li><a href="#historie"><span>Historie</span></a></li>
+      <li><a href="#festival-2027"><span>2027</span></a></li>
+      <li><a href="#kontakt"><span>Kontakt</span></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!--
+      Jeder Abschnitt bestimmt sein Scheinwerferlicht:
+      data-spot = Farbe, data-x / data-y = Lichtpunkt,
+      optional data-bx / data-by = Position der Lampe (Standard: genau darüber, oberhalb des Bildschirms)
+    -->
+
+    <!-- ===== 1. LOGO ===== -->
+    <section class="panel logo-panel" id="start" data-spot="#ffffff" data-x="38%" data-y="40%" data-bx="-2%" data-by="-4%">
+      <div class="container">
+        <!-- Logo vom Plakat (weiß), angestrahlt vom Scheinwerfer: die Abschattung (.logo-shade)
+             richtet js/main.js am Lichtpunkt aus -->
+        <div class="logo-wrap">
+          <h1 class="logo">
+            <span class="logo-art spray" id="logo">
+              <img class="logo-mist" src="images/logo-plakat-weiss.png?v=20261205223309" alt="" aria-hidden="true" width="1760" height="600">
+              <img src="images/logo-plakat-weiss.png?v=20261205223309" alt="Gladbach Rockt" width="1760" height="600">
+              <span class="logo-relief" aria-hidden="true"></span>
+              <span class="logo-shade" aria-hidden="true"></span>
+            </span>
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. MISSION ===== -->
+    <section class="panel" id="mission" data-spot="#ff3b1f" data-x="30%" data-y="38%">
+      <div class="container">
+        <span class="kicker reveal">Unsere Mission</span>
+        <h2 class="reveal">Musik verbindet.</h2>
+        <p class="lead reveal delay-1">
+          Gladbach Rockt bringt junge Menschen durch Musik zusammen. Wir fördern Kreativität, Kunst und Kultur,
+          die in Mönchengladbach zuhause ist – und geben vor allem jungen Kreativschaffenden eine Bühne.
+        </p>
+        <p class="text-muted reveal delay-1">
+          Was 2024 als Festival begann, ist seit 2026 ein eingetragener Verein: Gladbach Rockt e.V.
+        </p>
+        <ul class="mission-values reveal delay-2">
+          <li>Junge Menschen verbinden</li>
+          <li>Kunst &amp; Kultur fördern</li>
+          <li>Kreative unterstützen</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 3. HISTORIE: die bisherigen Festivals als Plakate an der Wand =====
+         Fährt die Maus über ein Plakat, strahlt der Scheinwerfer genau dieses an
+         (js/main.js, Farbe aus data-light am Plakat).
+         Vorschaubild: sobald Fotos da sind, beim .poster-img ein Foto setzen, z. B.
+         style="background-image:url('images/galerie/2025/titel.jpg')" -->
+    <section class="panel center" id="historie" data-spot="#ff7a1a" data-x="50%" data-y="45%" data-duo>
+      <div class="container">
+        <!-- Neonschild: erzeugt das Grundlicht der Slide, flackert ab und an (js/main.js) -->
+        <h2 class="neon reveal" aria-label="Historie">
+          <span class="neon-tubes" aria-hidden="true"><span>H</span><span>I</span><span class="aged">S</span><span class="wonky">T</span><span class="sputter">O</span><span>R</span><span>I</span><span>E</span></span>
+          <svg class="neon-cable" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 90 150, 230 170, 400 120"/></svg>
+        </h2>
+        <div class="posters">
+          <a class="poster poster--a reveal" href="galerie.html#2025">
+            <span class="poster-body">
+            <span class="poster-paper">
+              <strong class="poster-year">2025</strong>
+              <span class="poster-img" role="img" aria-label="Fotos vom Gladbach Rockt Festival 2025"
+                data-photos="mg-2707 mg-2399 mg-2312 mg-2423-2 mg-2541 mg-2574 mg-2928-2 mg-2807" data-year="2025"></span>
+            </span>
+            <span class="tape tape--tl" aria-hidden="true"></span><span class="tape tape--tr" aria-hidden="true"></span>
+            <span class="tape tape--bl" aria-hidden="true"></span><span class="tape tape--br" aria-hidden="true"></span>
+            </span>
+          </a>
+          <a class="poster poster--b reveal delay-1" href="galerie.html#2024">
+            <span class="poster-body">
+            <span class="poster-paper">
+              <strong class="poster-year">2024</strong>
+              <span class="poster-img" role="img" aria-label="Fotos vom Gladbach Rockt Festival 2024"
+                data-photos="mg-2286 mg-3326 mg-2808 mg-2941 mg-1907 mg-3417 mg-3199 mg-3778" data-year="2024"></span>
+            </span>
+            <span class="tape tape--tl" aria-hidden="true"></span><span class="tape tape--tr" aria-hidden="true"></span>
+            <span class="tape tape--bl" aria-hidden="true"></span><span class="tape tape--br" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. COMING SOON 2027 ===== -->
+    <section class="panel center" id="festival-2027" data-spot="#ff5e1a" data-x="68%" data-y="40%">
+      <div class="container">
+        <span class="kicker reveal">Gladbach Rockt</span>
+        <p class="big-year reveal" aria-label="2027">2027</p>
+        <span class="coming-soon reveal delay-1">Coming soon</span>
+        <p class="lead reveal delay-1">
+          Eins steht fest: Gladbach Rockt, das Musikfestival in Mönchengladbach, geht 2027 in die nächste Runde.
+          Datum und Line-up verraten wir bald – bleibt dran!
+        </p>
+
+        <div class="teaser-grid">
+          <div class="teaser reveal">
+            <small>Datum</small>
+            <span class="redacted w3"></span><span class="redacted w2"></span><span class="redacted w1"></span>
+          </div>
+          <div class="teaser reveal delay-1">
+            <small>Line-up</small>
+            <span class="redacted w2"></span><span class="redacted w1"></span><span class="redacted w3"></span>
+          </div>
+          <div class="teaser reveal delay-2">
+            <small>Ort</small>
+            <span class="redacted w1"></span><span class="redacted w2"></span>
+          </div>
+        </div>
+
+        <div class="actions reveal">
+          <a class="btn" href="https://www.instagram.com/gladbachrockt/" target="_blank" rel="noopener">Auf Instagram folgen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. KONTAKT ===== -->
+    <section class="panel center" id="kontakt" data-spot="#d8203c" data-x="50%" data-y="30%">
+      <div class="container">
+        <h2 class="reveal">Kontakt</h2>
+        <p class="lead reveal delay-1">Fragen zum Festival, Presse oder Sponsoring? Schreib uns – wir melden uns.</p>
+        <div class="actions reveal delay-1">
+          <a class="btn" href="mailto:gladbachrockt@gmail.com">gladbachrockt@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/gladbachrockt/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+
+      <!-- Fußzeile gehört fest zum Kontakt-Abschnitt und ist dort immer unten sichtbar -->
+      <footer class="site-footer site-footer--panel">
+        <div class="container">
+          <span>© <span class="year">2026</span> Gladbach Rockt e.V.</span>
+          <span><a href="galerie.html">Galerie</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js?v=20261209001359"></script>
+  <script src="js/logo-striche.js?v=1796654733"></script>
+  <script src="js/logo-spray.js?v=1796654733"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gladbachrockt.de/sitemap.xml
