@@ -220,9 +220,6 @@ h3 { font-size: 1.7rem; }
   scroll-snap-align: start;
   position: relative;
 }
-/* Startseite: normales, freies Scrollen; das Einrasten auf die Slides übernimmt js/main.js,
-   sobald man aufhört zu scrollen (Klasse .slides setzt js/main.js) */
-html.slides { scroll-snap-type: none; }
 .center { text-align: center; }
 
 .kicker {

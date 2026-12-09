@@ -342,49 +342,5 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("in"));
 }
 
-/* ---------- Slide-Scrollen ----------
-   Man scrollt ganz normal und flüssig. Sobald das Scrollen zur Ruhe kommt (auch nach dem
-   Nachlauf von Trackpad oder Wisch), gleitet die Seite zur passenden Slide:
-   – ein Stück über das Ende einer Slide hinaus gescrollt → weiter zur nächsten
-   – nur ein paar Pixel → zurück an den Anfang der aktuellen
-   Ist eine Slide höher als der Bildschirm, scrollt man darin frei. */
-(() => {
-  const slides = [...document.querySelectorAll("main > section.panel")];
-  if (slides.length < 2) return;
-  document.documentElement.classList.add("slides");
-  const SCHWELLE = 12;   // so viele Pixel über die Kante reichen für die nächste Slide
-  const sanft = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const top = (el) => el.getBoundingClientRect().top + scrollY;
-  let ruhe = scrollY, auto = false, autoTimer, timer, finger = false;
-
-  const fahre = (ziel) => {
-    ziel = Math.max(0, Math.min(Math.round(ziel), document.documentElement.scrollHeight - innerHeight));
-    if (Math.abs(ziel - scrollY) < 2) { ruhe = scrollY; return; }
-    auto = true;
-    clearTimeout(autoTimer);
-    autoTimer = setTimeout(() => { auto = false; ruhe = scrollY; }, 1200);
-    scrollTo({ top: ziel, behavior: sanft ? "smooth" : "auto" });
-  };
-
-  const einrasten = () => {
-    if (finger) return;
-    if (auto) { auto = false; clearTimeout(autoTimer); ruhe = scrollY; return; }
-    const y = scrollY, vh = innerHeight, dir = Math.sign(y - ruhe);
-    let i = 0;
-    slides.forEach((s, n) => { if (top(s) <= y + 1) i = n; });
-    const t = top(slides[i]), b = t + slides[i].offsetHeight, next = slides[i + 1];
-    if (!next || y + vh <= b + 1) { ruhe = y; return; }   // ganz innerhalb einer (hohen) Slide: frei
-    // Bildschirm überlappt die Grenze zwischen Slide i und i+1
-    if (dir >= 0) fahre(y + vh - b > SCHWELLE ? b : Math.max(t, b - vh));
-    else fahre(b - y > SCHWELLE ? Math.max(t, b - vh) : b);
-  };
-
-  const bald = () => { clearTimeout(timer); timer = setTimeout(einrasten, 140); };
-  addEventListener("scroll", bald, { passive: true });
-  addEventListener("touchstart", () => { finger = true; }, { passive: true });
-  addEventListener("touchend", () => { finger = false; bald(); }, { passive: true });
-  addEventListener("touchcancel", () => { finger = false; bald(); }, { passive: true });
-})();
-
 /* ---------- Jahr im Footer ---------- */
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
