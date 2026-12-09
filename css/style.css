@@ -11,6 +11,7 @@
 @font-face { font-family: "Bebas Neue"; src: url("../fonts/BebasNeue-Regular.ttf") format("truetype"); font-display: swap; }
 
 /* Animierbare Scheinwerfer-Werte (Farbe + Position) */
+@property --glow { syntax: "<number>"; inherits: true; initial-value: 1; }  /* Helligkeit der wackeligen Neonröhre */
 @property --spot { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 @property --sx   { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 @property --sy   { syntax: "<percentage>"; inherits: true; initial-value: 35%; }
@@ -406,6 +407,14 @@ h3 { font-size: 1.7rem; }
 .neon-tubes span.aged { --tube: #f2c7a4; filter: drop-shadow(0 0 .03em var(--tube)) drop-shadow(0 0 .08em var(--neon)) drop-shadow(0 0 .2em color-mix(in srgb, var(--neon) 70%, transparent)); }
 .neon-tubes .sputter { animation: neon-sputter 9s steps(1) infinite; }
 .neon-tubes .wonky   { animation: neon-wonky 5.3s steps(1) infinite 1.1s; }
+/* Wackelkontakt beim T: statt die Deckkraft zu animieren (Safari zeichnet das Glühen dabei
+   manchmal falsch und es bleibt zu dunkel) wird die Helligkeit --glow über die Farben gedimmt */
+.neon-tubes span.wonky {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--tube) calc(var(--glow) * 100%), var(--dead));
+  filter: drop-shadow(0 0 .03em color-mix(in srgb, var(--tube) calc(var(--glow) * 100%), transparent))
+          drop-shadow(0 0 .09em color-mix(in srgb, var(--neon) calc(var(--glow) * 100%), transparent))
+          drop-shadow(0 0 .3em color-mix(in srgb, var(--neon) calc(var(--glow) * 100%), transparent));
+}
 /* ausgeschaltete Röhre: dunkles Glas */
 .neon.off .neon-tubes span, .neon-tubes .sputter {
   -webkit-text-stroke-color: var(--dead);
@@ -418,9 +427,9 @@ h3 { font-size: 1.7rem; }
   32%, 34.5%, 72.5%, 74% { -webkit-text-stroke-color: var(--dead); filter: drop-shadow(0 .02em 0 rgba(255,255,255,.06)); }
 }
 @keyframes neon-wonky {
-  0%, 100% { opacity: 1; }
-  12% { opacity: .35; } 13% { opacity: 1; } 14.5% { opacity: .2; } 15.5% { opacity: 1; }
-  61% { opacity: .5; } 62% { opacity: 1; }
+  0%, 100% { --glow: 1; }
+  12% { --glow: .35; } 13% { --glow: 1; } 14.5% { --glow: .2; } 15.5% { --glow: 1; }
+  61% { --glow: .5; } 62% { --glow: 1; }
 }
 /* Schmutz auf Glas und Wand */
 .neon::after {
@@ -448,6 +457,7 @@ h3 { font-size: 1.7rem; }
 @media (max-width: 768px), (hover: none) {
   .stage .haze, .logo-art .logo-mist { display: none; }
   .neon-tubes span, .neon-tubes span.aged { filter: drop-shadow(0 0 .12em var(--neon)); }
+  .neon-tubes span.wonky { filter: drop-shadow(0 0 .12em color-mix(in srgb, var(--neon) calc(var(--glow) * 100%), transparent)); }
   .neon-tubes .sputter, .neon.off .neon-tubes span { filter: none; }
 }
 
