@@ -342,5 +342,43 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("in"));
 }
 
+/* ---------- Slide-Scrollen: ein kurzer Impuls = genau eine Slide ----------
+   Touch & Tastatur: CSS-Einrasten (html.slides). Mausrad & Trackpad: hier per JS,
+   eine Scroll-Geste springt zur nächsten bzw. vorigen Slide. Ist eine Slide höher als
+   der Bildschirm (Handy), wird innerhalb von ihr normal gescrollt. */
+(() => {
+  const slides = [...document.querySelectorAll("main > section.panel")];
+  if (slides.length < 2) return;
+  const html = document.documentElement;
+  html.classList.add("slides");
+  const sanft = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const top = (el) => el.getBoundingClientRect().top + scrollY;
+  let lastWheel = 0, busy = false, busyUntil = 0, lastNative = 0;
+
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;   // Zoomen / seitlich
+    const now = performance.now(), gap = now - lastWheel;
+    lastWheel = now;
+    const y = scrollY, vh = innerHeight, dir = Math.sign(e.deltaY);
+    if (!dir) return;
+    if (busy && now >= busyUntil && gap >= 200) busy = false;  // neue Geste
+    let i = 0;
+    slides.forEach((s, n) => { if (top(s) <= y + 2) i = n; });
+    const cur = slides[i], t = top(cur), b = t + cur.offsetHeight;
+    // hohe Slide: erst innerhalb scrollen
+    // (ein paar Pixel Überstand zählen nicht – sonst bräuchte es dafür eine eigene Geste)
+    if (!busy && ((dir > 0 && y + vh < b - 80) || (dir < 0 && y > t + 80))) { lastNative = now; return; }
+    e.preventDefault();
+    if (busy) return;                                         // dieselbe Geste (Trackpad-Nachlauf) ignorieren
+    if (now - lastNative < 200) { lastNative = now; return; } // Geste kam aus dem Scrollen innerhalb einer Slide
+    const next = slides[i + dir];
+    if (!next) return;
+    const nt = top(next);
+    const ziel = dir < 0 ? Math.max(nt, nt + next.offsetHeight - vh) : nt;
+    busy = true; busyUntil = now + 750;
+    scrollTo({ top: ziel, behavior: sanft ? "smooth" : "auto" });
+  }, { passive: false });
+})();
+
 /* ---------- Jahr im Footer ---------- */
 document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));

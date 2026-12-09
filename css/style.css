@@ -220,6 +220,10 @@ h3 { font-size: 1.7rem; }
   scroll-snap-align: start;
   position: relative;
 }
+/* Startseite: jede Slide rastet ein, ein kurzer Wisch führt genau eine Slide weiter
+   (Klasse .slides setzt js/main.js; Mausrad/Trackpad steuert zusätzlich js/main.js) */
+html.slides { scroll-snap-type: y mandatory; }
+.slides .panel { scroll-snap-stop: always; }
 .center { text-align: center; }
 
 .kicker {
@@ -469,13 +473,6 @@ h3 { font-size: 1.7rem; }
   font-size: clamp(1.7rem, 5.2vw, 3.2rem);
   transform: rotate(-2deg);
 }
-/* zwei Aufhängedrähte nach oben */
-.leuchtkasten::before, .leuchtkasten::after {
-  content: ""; position: absolute; bottom: 100%; width: 2px; height: 1.6em;
-  background: linear-gradient(#0d0d0d, #2a2a2a);
-}
-.leuchtkasten::before { left: 12%; }
-.leuchtkasten::after { right: 12%; }
 .leuchtkasten-face {
   display: block; position: relative;
   padding: .3em 1.15em .2em;
