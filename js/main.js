@@ -126,6 +126,9 @@ if (duoPanel) {
   const light = stage.querySelector(".light");
   const DIM = 0.45;      // beide Plakat-Scheinwerfer ohne Hover
   const GLOW = 1;        // farbiges Grundlicht der Slide
+  // Handy/Tablet (kein Hover möglich): beide Scheinwerfer dauerhaft an, Fotos wechseln abwechselnd
+  const TOUCH = !matchMedia("(hover: hover)").matches;
+  const BASIS = TOUCH ? 1 : DIM;
   const spots = ["a", "b"].map((id, i) => {
     const wrap = document.createElement("div");
     wrap.className = `beam-wrap duo-beam duo-${id}`;
@@ -184,8 +187,9 @@ if (duoPanel) {
     active = on;
     root.style.setProperty("--k0", on ? GLOW : 1);
     root.classList.toggle("duo", on);
-    level(on ? DIM : 0, on ? DIM : 0);
+    level(on ? BASIS : 0, on ? BASIS : 0);
     if (on) layoutDuo();
+    if (TOUCH && window.duoTouch) window.duoTouch(on);
   };
   addEventListener("scroll", () => {
     if (!active || ticking) return;
@@ -254,6 +258,9 @@ if (duoPanel) {
       s.poster.classList.add("active");
       if (!timer && photos.length > 1) timer = setInterval(() => show(i + 1), 1800);
     };
+    // Handy: farbig zeigen und auf Zuruf ein Foto weiter (nächstes wird schon vorgeladen)
+    s.farbig = (on) => { s.poster.classList.toggle("active", on); if (on) load(photos[(i + 1) % photos.length]); };
+    s.weiter = () => { show(i + 1); load(photos[(i + 1) % photos.length]); };
     s.stopPhotos = () => {
       s.poster.classList.remove("active");
       clearInterval(timer); timer = null;
@@ -271,14 +278,31 @@ if (duoPanel) {
     near.observe(duoPanel);
   } else spots.forEach((s) => s.loadFirst && s.loadFirst());
 
+  // Handy: solange die Historie zu sehen ist, wechseln die Fotos abwechselnd links und rechts
+  if (TOUCH) {
+    let wechsel = null, k = 0;
+    const mitFotos = spots.filter((s) => s.weiter);
+    window.duoTouch = (on) => {
+      mitFotos.forEach((s) => s.farbig(on));
+      clearInterval(wechsel); wechsel = null;
+      if (on && mitFotos.length) wechsel = setInterval(() => {
+        if (document.hidden) return;
+        mitFotos[k++ % mitFotos.length].weiter();
+      }, 1800);
+    };
+    if (active) window.duoTouch(true);
+  }
+
   let leaveTimer;
   spots.forEach((s) => {
     const on = () => {
       clearTimeout(leaveTimer);
+      if (TOUCH) return;   // auf dem Handy ist ohnehin alles an
       if (active) level(s.id === "a" ? 1 : 0, s.id === "b" ? 1 : 0);
       if (s.startPhotos) s.startPhotos();
     };
     const off = () => {
+      if (TOUCH) return;
       if (s.stopPhotos) s.stopPhotos();
       leaveTimer = setTimeout(() => { if (active) level(DIM, DIM); }, 60);
     };
