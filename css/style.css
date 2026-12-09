@@ -479,7 +479,7 @@ h3 { font-size: 1.7rem; }
 .leuchtkasten-face {
   display: block; position: relative;
   padding: .3em 1.15em .2em;
-  font-family: var(--font-head); font-weight: 400; line-height: 1; letter-spacing: .16em; text-transform: uppercase;
+  font-family: var(--font-logo); font-weight: 400; line-height: 1.05; text-transform: uppercase;
   color: rgba(16, 13, 10, .92);
   border: .12em solid #151515; border-radius: .28em;
   background:
@@ -492,6 +492,16 @@ h3 { font-size: 1.7rem; }
     0 0 4em color-mix(in srgb, #ff7a1a calc(var(--lit) * 30%), transparent),
     0 .25em .5em rgba(0, 0, 0, .6);
   animation: leuchtkasten-flicker 6s steps(1) infinite;
+}
+/* Licht des Kastens auf der Wand dahinter (flackert mit) */
+.leuchtkasten-face::before {
+  content: ""; position: absolute; inset: -3.2em -2.6em; z-index: -1; pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, #ff9a3c calc(var(--lit) * 42%), transparent) 0%,
+    color-mix(in srgb, #ff7a1a calc(var(--lit) * 22%), transparent) 45%,
+    color-mix(in srgb, #ff6a10 calc(var(--lit) * 8%), transparent) 75%,
+    transparent 100%);
 }
 /* Druck ein wenig abgenutzt */
 .leuchtkasten-face::after {
