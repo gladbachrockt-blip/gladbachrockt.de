@@ -304,6 +304,26 @@ h3 { font-size: 1.7rem; }
     #ece7dc;
   box-shadow: 0 2px 2px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.7);
 }
+/* Papier-Struktur: feine Körnung, Fasern, leichte Flecken, vergilbte Ränder und Knickfalten
+   (liegt über Papier und Foto, unter dem Licht) */
+.poster-paper::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    /* Knickfalten: einmal längs, einmal quer gefaltet */
+    linear-gradient(90deg, transparent calc(50.5% - 1px), rgba(60,45,25,.14) 50.5%, rgba(255,255,255,.16) calc(50.5% + 1px), transparent calc(50.5% + 3px)),
+    linear-gradient(180deg, transparent calc(47% - 1px), rgba(60,45,25,.12) 47%, rgba(255,255,255,.14) calc(47% + 1px), transparent calc(47% + 3px)),
+    /* vergilbte, leicht schmutzige Ränder */
+    radial-gradient(ellipse 75% 70% at 48% 45%, transparent 55%, rgba(120,90,45,.16) 85%, rgba(80,60,30,.28) 100%),
+    /* ein, zwei blasse Flecken */
+    radial-gradient(circle at 82% 12%, rgba(150,115,60,.12), transparent 9%),
+    radial-gradient(ellipse 14% 8% at 15% 88%, rgba(120,95,55,.1), transparent 100%),
+    /* fleckige Ungleichmäßigkeit */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 -1.6 .75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 300px 300px,
+    /* Fasern */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35 .7' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .18 0 0 0 -2.4 .92'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    /* feine Körnung */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .15 0 0 0 -1.4 .56'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 140px 140px;
+}
 /* Licht auf dem Plakat: derselbe Lichtpunkt wie auf der Wand (Lage --px/--py, Radius --pr setzt
    js/main.js), multipliziert mit dem Papier – nur wo der Scheinwerfer trifft, ist es hell */
 .poster--a { --k: var(--ka); --c: var(--ca); }
@@ -350,8 +370,12 @@ h3 { font-size: 1.7rem; }
 /* Gaffatape: kleine, glatte Streifen, matt – im Licht etwas heller */
 .tape {
   position: absolute; width: 22%; height: 5.5%; min-height: 11px;
-  background: linear-gradient(180deg, #8e8d8a, #7a7976);
-  opacity: .8; border-radius: 1px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4 .5' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 .75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 80px 80px,
+    linear-gradient(180deg, #8e8d8a, #7a7976);
+  opacity: .8;
+  /* abgerissene, ausgefranste Enden */
+  clip-path: polygon(0 8%, 4% 0, 96% 0, 100% 14%, 97% 30%, 100% 47%, 96% 63%, 99% 80%, 95% 100%, 3% 100%, 0 86%, 3% 70%, 0 54%, 4% 38%, 1% 22%);
   box-shadow: 0 1px 1px rgba(0,0,0,.3);
   filter: brightness(calc(.16 + var(--k) * .75));
 }
