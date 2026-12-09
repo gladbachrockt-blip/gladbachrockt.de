@@ -140,7 +140,7 @@ if (duoPanel) {
     stage.insertBefore(wrap, stage.querySelector(".vignette"));
     stage.insertBefore(l, stage.querySelector(".vignette"));
     const poster = duoPanel.querySelector(`.poster--${id}`);
-    return { id, beam: b, lamp: l, poster, paper: poster.querySelector(".poster-paper"), lampX: i === 0 ? 0.8 : 0.2 };
+    return { id, beam: b, lamp: l, poster, paper: poster.querySelector(".poster-paper"), lampX: TOUCH ? (i === 0 ? 0.97 : 0.03) : (i === 0 ? 0.8 : 0.2) };  // Handy: aus den Ecken
   });
 
   const neon = duoPanel.querySelector(".neon");
