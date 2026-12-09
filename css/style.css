@@ -220,10 +220,9 @@ h3 { font-size: 1.7rem; }
   scroll-snap-align: start;
   position: relative;
 }
-/* Startseite: jede Slide rastet ein, ein kurzer Wisch führt genau eine Slide weiter
-   (Klasse .slides setzt js/main.js; Mausrad/Trackpad steuert zusätzlich js/main.js) */
-html.slides { scroll-snap-type: y mandatory; }
-.slides .panel { scroll-snap-stop: always; }
+/* Startseite: normales, freies Scrollen; das Einrasten auf die Slides übernimmt js/main.js,
+   sobald man aufhört zu scrollen (Klasse .slides setzt js/main.js) */
+html.slides { scroll-snap-type: none; }
 .center { text-align: center; }
 
 .kicker {

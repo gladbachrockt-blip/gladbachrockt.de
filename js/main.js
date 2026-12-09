@@ -342,42 +342,48 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("in"));
 }
 
-/* ---------- Slide-Scrollen: ein kurzer Impuls = genau eine Slide ----------
-   Touch & Tastatur: CSS-Einrasten (html.slides). Mausrad & Trackpad: hier per JS,
-   eine Scroll-Geste springt zur nächsten bzw. vorigen Slide. Ist eine Slide höher als
-   der Bildschirm (Handy), wird innerhalb von ihr normal gescrollt. */
+/* ---------- Slide-Scrollen ----------
+   Man scrollt ganz normal und flüssig. Sobald das Scrollen zur Ruhe kommt (auch nach dem
+   Nachlauf von Trackpad oder Wisch), gleitet die Seite zur passenden Slide:
+   – ein Stück über das Ende einer Slide hinaus gescrollt → weiter zur nächsten
+   – nur ein paar Pixel → zurück an den Anfang der aktuellen
+   Ist eine Slide höher als der Bildschirm, scrollt man darin frei. */
 (() => {
   const slides = [...document.querySelectorAll("main > section.panel")];
   if (slides.length < 2) return;
-  const html = document.documentElement;
-  html.classList.add("slides");
+  document.documentElement.classList.add("slides");
+  const SCHWELLE = 12;   // so viele Pixel über die Kante reichen für die nächste Slide
   const sanft = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const top = (el) => el.getBoundingClientRect().top + scrollY;
-  let lastWheel = 0, busy = false, busyUntil = 0, lastNative = 0;
+  let ruhe = scrollY, auto = false, autoTimer, timer, finger = false;
 
-  addEventListener("wheel", (e) => {
-    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;   // Zoomen / seitlich
-    const now = performance.now(), gap = now - lastWheel;
-    lastWheel = now;
-    const y = scrollY, vh = innerHeight, dir = Math.sign(e.deltaY);
-    if (!dir) return;
-    if (busy && now >= busyUntil && gap >= 200) busy = false;  // neue Geste
-    let i = 0;
-    slides.forEach((s, n) => { if (top(s) <= y + 2) i = n; });
-    const cur = slides[i], t = top(cur), b = t + cur.offsetHeight;
-    // hohe Slide: erst innerhalb scrollen
-    // (ein paar Pixel Überstand zählen nicht – sonst bräuchte es dafür eine eigene Geste)
-    if (!busy && ((dir > 0 && y + vh < b - 80) || (dir < 0 && y > t + 80))) { lastNative = now; return; }
-    e.preventDefault();
-    if (busy) return;                                         // dieselbe Geste (Trackpad-Nachlauf) ignorieren
-    if (now - lastNative < 200) { lastNative = now; return; } // Geste kam aus dem Scrollen innerhalb einer Slide
-    const next = slides[i + dir];
-    if (!next) return;
-    const nt = top(next);
-    const ziel = dir < 0 ? Math.max(nt, nt + next.offsetHeight - vh) : nt;
-    busy = true; busyUntil = now + 750;
+  const fahre = (ziel) => {
+    ziel = Math.max(0, Math.min(Math.round(ziel), document.documentElement.scrollHeight - innerHeight));
+    if (Math.abs(ziel - scrollY) < 2) { ruhe = scrollY; return; }
+    auto = true;
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => { auto = false; ruhe = scrollY; }, 1200);
     scrollTo({ top: ziel, behavior: sanft ? "smooth" : "auto" });
-  }, { passive: false });
+  };
+
+  const einrasten = () => {
+    if (finger) return;
+    if (auto) { auto = false; clearTimeout(autoTimer); ruhe = scrollY; return; }
+    const y = scrollY, vh = innerHeight, dir = Math.sign(y - ruhe);
+    let i = 0;
+    slides.forEach((s, n) => { if (top(s) <= y + 1) i = n; });
+    const t = top(slides[i]), b = t + slides[i].offsetHeight, next = slides[i + 1];
+    if (!next || y + vh <= b + 1) { ruhe = y; return; }   // ganz innerhalb einer (hohen) Slide: frei
+    // Bildschirm überlappt die Grenze zwischen Slide i und i+1
+    if (dir >= 0) fahre(y + vh - b > SCHWELLE ? b : Math.max(t, b - vh));
+    else fahre(b - y > SCHWELLE ? Math.max(t, b - vh) : b);
+  };
+
+  const bald = () => { clearTimeout(timer); timer = setTimeout(einrasten, 140); };
+  addEventListener("scroll", bald, { passive: true });
+  addEventListener("touchstart", () => { finger = true; }, { passive: true });
+  addEventListener("touchend", () => { finger = false; bald(); }, { passive: true });
+  addEventListener("touchcancel", () => { finger = false; bald(); }, { passive: true });
 })();
 
 /* ---------- Jahr im Footer ---------- */
