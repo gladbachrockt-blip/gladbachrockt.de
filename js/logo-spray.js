@@ -29,6 +29,9 @@
   const WORTPAUSE = 0.35;   // Pause zwischen „Gladbach" und „Rockt" (s)
   const START = 0.4;        // Wartezeit nach dem Laden (s)
   const KANTE = 0.09;       // wie weich die Farbe „aufzieht" (s)
+  const SCHNELLER = 2;      // Abspielgeschwindigkeit des ganzen Sprühens (2 = doppelt so schnell)
+  // sanft anlaufen und sanft auslaufen (ease-in-out) über das ganze Sprühen
+  const sanft = (u) => (1 - Math.cos(Math.PI * u)) / 2;
 
   const loadImg = (src) => new Promise((ok, fail) => {
     const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src;
@@ -155,9 +158,13 @@
     }
 
     let t0 = null;
+    const SPAN = ENDE + KANTE + 0.05 - START;   // Länge des Sprühens auf der Zeitachse der Striche
+    const DAUER = SPAN / SCHNELLER;             // tatsächliche Dauer in Sekunden
     function frame(ts) {
       if (t0 === null) t0 = ts;
-      const now = (ts - t0) / 1000;
+      const echt = (ts - t0) / 1000;            // echte Zeit seit Start
+      const u = Math.min(1, Math.max(0, (echt - START) / DAUER));
+      const now = echt < START ? echt : START + sanft(u) * SPAN;
       for (let i = 0; i < N; i++) {
         const a = inside[i] ? (now - T[i]) / KANTE : 0;
         mp[i * 4 + 3] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255;
@@ -176,7 +183,7 @@
         g.addColorStop(0, "rgba(255,255,255,.2)"); g.addColorStop(1, "rgba(255,255,255,0)");
         v.fillStyle = g; v.fillRect(pen[0] - rr, pen[1] - rr, rr * 2, rr * 2);
       }
-      if (now < ENDE + KANTE + 0.05) requestAnimationFrame(frame);
+      if (u < 1) requestAnimationFrame(frame);
       else finish();
     }
 
